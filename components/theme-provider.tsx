@@ -43,11 +43,17 @@ function ThemeHotkey() {
         return
       }
 
-      if (event.metaKey || event.ctrlKey || event.altKey) {
+      if (event.altKey) {
         return
       }
 
-      if (event.key.toLowerCase() !== "d") {
+      const hasModifier = event.ctrlKey || event.metaKey
+      if (!hasModifier || !event.shiftKey) {
+        return
+      }
+
+      const key = typeof event.key === "string" ? event.key : ""
+      if (key.toLowerCase() !== "d") {
         return
       }
 
